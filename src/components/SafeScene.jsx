@@ -1,8 +1,10 @@
 import { Component } from 'react'
 
 // ¿El navegador puede dibujar 3D? (puede fallar con la aceleración por hardware apagada o drivers viejos)
+// Con ?sin3d en la dirección se fuerza la versión de respaldo, para probarla.
 export function hasWebGL() {
   try {
+    if (new URLSearchParams(window.location.search).has('sin3d')) return false
     const canvas = document.createElement('canvas')
     return !!(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')))
   } catch {
@@ -11,7 +13,8 @@ export function hasWebGL() {
 }
 
 /**
- * Si el 3D falla por cualquier motivo, se oculta solo el 3D y el resto de la página sigue funcionando.
+ * Si el 3D falla por cualquier motivo, se muestra `fallback` (la versión en Canvas 2D)
+ * y el resto de la página sigue funcionando.
  */
 export default class SafeScene extends Component {
   state = { failed: false }
@@ -21,10 +24,10 @@ export default class SafeScene extends Component {
   }
 
   componentDidCatch(error) {
-    console.warn('No se pudo mostrar el 3D:', error)
+    console.warn('No se pudo mostrar el 3D, se usa la versión 2D:', error)
   }
 
   render() {
-    return this.state.failed ? null : this.props.children
+    return this.state.failed ? (this.props.fallback ?? null) : this.props.children
   }
 }

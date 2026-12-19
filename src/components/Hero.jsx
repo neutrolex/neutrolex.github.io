@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Emblem from './Emblem'
 import SafeScene, { hasWebGL } from './SafeScene'
+import NetworkCanvas from './NetworkCanvas'
 import WhatsAppIcon from './WhatsAppIcon'
 import { Check } from 'lucide-react'
 import { BRAND, HERO_PERKS, whatsappLink } from '../data/content'
@@ -26,8 +27,7 @@ export default function Hero({ reducedMotion, isMobile }) {
     return () => io.disconnect()
   }, [])
 
-  // Sin 3D no hay emblema que formar: el inicio no se queda fijo
-  const pinned = !reducedMotion && CAN_3D
+  const pinned = !reducedMotion
 
   useGSAP(
     () => {
@@ -62,17 +62,21 @@ export default function Hero({ reducedMotion, isMobile }) {
   )
 
   const words = BRAND.name.split(' ')
+  const sceneProps = { progress, active, reducedMotion, isMobile }
 
   return (
     <section ref={root} id="inicio" className={`relative ${pinned ? 'h-[230svh]' : 'h-[100svh]'}`}>
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
       <div className="absolute inset-0">
-        {CAN_3D && (
-          <SafeScene>
+        {/* 3D con WebGL; si el navegador no puede, la misma red en Canvas 2D */}
+        {CAN_3D ? (
+          <SafeScene fallback={<NetworkCanvas {...sceneProps} />}>
             <Suspense fallback={null}>
-              <NetworkScene progress={progress} active={active} reducedMotion={reducedMotion} isMobile={isMobile} />
+              <NetworkScene {...sceneProps} />
             </Suspense>
           </SafeScene>
+        ) : (
+          <NetworkCanvas {...sceneProps} />
         )}
       </div>
       {/* Viñeta para que el texto se lea sobre el 3D */}
