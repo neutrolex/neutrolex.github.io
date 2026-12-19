@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Emblem from './Emblem'
+import SafeScene, { hasWebGL } from './SafeScene'
 import WhatsAppIcon from './WhatsAppIcon'
 import { Check } from 'lucide-react'
 import { BRAND, HERO_PERKS, whatsappLink } from '../data/content'
@@ -11,6 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 // El 3D se carga aparte para que el texto aparezca de inmediato
 const NetworkScene = lazy(() => import('./NetworkScene'))
+const CAN_3D = hasWebGL()
 
 export default function Hero({ reducedMotion, isMobile }) {
   const root = useRef(null)
@@ -23,6 +25,9 @@ export default function Hero({ reducedMotion, isMobile }) {
     io.observe(root.current)
     return () => io.disconnect()
   }, [])
+
+  // Sin 3D no hay emblema que formar: el inicio no se queda fijo
+  const pinned = !reducedMotion && CAN_3D
 
   useGSAP(
     () => {
@@ -37,6 +42,7 @@ export default function Hero({ reducedMotion, isMobile }) {
         .from('.hero-cta > *', { y: 14, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.4')
 
       // Al bajar (el inicio queda fijo): el texto se va, la red forma el emblema y aparece la frase final
+      if (!pinned) return
       gsap
         .timeline({
           defaults: { ease: 'none' },
@@ -52,18 +58,22 @@ export default function Hero({ reducedMotion, isMobile }) {
         .fromTo('.hero-caption', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, 0.72)
         .to('.hero-hint', { opacity: 0, duration: 0.1 }, 0)
     },
-    { scope: root, dependencies: [reducedMotion] },
+    { scope: root, dependencies: [reducedMotion, pinned] },
   )
 
   const words = BRAND.name.split(' ')
 
   return (
-    <section ref={root} id="inicio" className={`relative ${reducedMotion ? 'h-[100svh]' : 'h-[230svh]'}`}>
+    <section ref={root} id="inicio" className={`relative ${pinned ? 'h-[230svh]' : 'h-[100svh]'}`}>
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
       <div className="absolute inset-0">
-        <Suspense fallback={null}>
-          <NetworkScene progress={progress} active={active} reducedMotion={reducedMotion} isMobile={isMobile} />
-        </Suspense>
+        {CAN_3D && (
+          <SafeScene>
+            <Suspense fallback={null}>
+              <NetworkScene progress={progress} active={active} reducedMotion={reducedMotion} isMobile={isMobile} />
+            </Suspense>
+          </SafeScene>
+        )}
       </div>
       {/* Viñeta para que el texto se lea sobre el 3D */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--color-ink)_85%)]" />
@@ -118,7 +128,7 @@ export default function Hero({ reducedMotion, isMobile }) {
       </p>
 
       {/* Indicador para hacer scroll */}
-      {!reducedMotion && (
+      {pinned && (
         <div className="hero-hint pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist sm:flex">
           Desliza
           <span className="h-10 w-px animate-pulse bg-gradient-to-b from-cyan to-transparent" />
