@@ -1,5 +1,7 @@
+import { RING_R, N_CENTERLINES, SPIKE_LINE } from './emblem'
+
 /**
- * Datos de la red de partículas del inicio, compartidos por la versión 3D (NetworkScene)
+ * Datos de la red de partículas del inicio, compartidos por la versión 3D (NeonFlight)
  * y la de respaldo en Canvas 2D (NetworkCanvas). Sin Three.js, para que el respaldo sea liviano.
  */
 
@@ -21,17 +23,13 @@ function gradientAt(t, out, i) {
 }
 
 /**
- * Trazos del emblema del logo (anillo, N, triángulo y barra), medidos sobre la imagen
- * y pasados a unidades 3D. Radio del anillo = 2.3.
+ * Trazos del emblema del logo para la versión 2D: anillo, la N (líneas centrales)
+ * y el destello horizontal. Las medidas vienen de src/lib/emblem.js.
  */
 export const EMBLEM_STROKES = [
-  { type: 'ring', r: 2.3 },
-  { type: 'line', a: [-0.78, -1.52], b: [-0.78, 1.29] }, // N: palo izquierdo
-  { type: 'line', a: [-0.78, 1.29], b: [0.79, -1.52] }, // N: diagonal
-  { type: 'line', a: [0.79, -1.52], b: [0.79, 1.29] }, // N: palo derecho
-  { type: 'line', a: [-1.33, -1.04], b: [0, 1.55] }, // triángulo izquierdo
-  { type: 'line', a: [0, 1.55], b: [1.37, -1.12] }, // triángulo derecho
-  { type: 'line', a: [-1.69, -0.23], b: [1.7, -0.23] }, // barra horizontal
+  { type: 'ring', r: RING_R },
+  ...N_CENTERLINES.map(([a, b]) => ({ type: 'line', a, b })),
+  { type: 'line', a: SPIKE_LINE[0], b: SPIKE_LINE[1] },
 ]
 
 /** Ancho que ocupa el emblema, para achicarlo en pantallas angostas. */

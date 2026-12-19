@@ -1,12 +1,12 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { EffectComposer, Bloom } from '@react-three/postprocessing'
-import { EMBLEM_STROKES, buildNetwork, smoothstep, lerp, clamp } from '../lib/network'
+import CrystalEmblem from './CrystalEmblem'
+import { buildNetwork, smoothstep, lerp } from '../lib/network'
 
 /**
- * Inicio en 3D: la cámara vuela entre niebla de neón hacia el emblema del logo,
+ * Inicio en 3D: la cámara vuela entre niebla de neón hacia el emblema del logo (N de cristal),
  * lo atraviesa y sale a un espacio oscuro con la red de nodos y una malla de puntos.
  * `progress` (0 → 1) es el avance del scroll del inicio.
  */
@@ -17,10 +17,6 @@ const VIOLET = new THREE.Color('#7b5cff')
 const MAGENTA = new THREE.Color('#ff3fa4')
 const FOV = 45
 const TAN = Math.tan(((FOV / 2) * Math.PI) / 180)
-
-function gradientAt(t, out) {
-  return t < 0.5 ? out.copy(CYAN).lerp(VIOLET, t * 2) : out.copy(VIOLET).lerp(MAGENTA, (t - 0.5) * 2)
-}
 
 // Números al azar siempre iguales, para que la escena se vea igual en cada visita
 function seeded(seed) {
@@ -92,92 +88,6 @@ function makeDotTexture() {
 }
 
 const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }
-
-/* ───────────── Emblema: tubos de neón siguiendo los trazos del logo ───────────── */
-
-function useEmblemGeometry() {
-  return useMemo(() => {
-    const parts = EMBLEM_STROKES.map((s) =>
-      s.type === 'ring'
-        ? new THREE.TorusGeometry(s.r, 0.075, 12, 180)
-        : new THREE.TubeGeometry(
-            new THREE.LineCurve3(new THREE.Vector3(s.a[0], s.a[1], 0), new THREE.Vector3(s.b[0], s.b[1], 0)),
-            1,
-            0.058,
-            10,
-            false,
-          ),
-    )
-    const geo = mergeGeometries(parts)
-    parts.forEach((p) => p.dispose())
-    // Color por posición: cian a la izquierda, violeta al centro, magenta a la derecha
-    const pos = geo.attributes.position
-    const colors = new Float32Array(pos.count * 3)
-    const c = new THREE.Color()
-    for (let i = 0; i < pos.count; i++) gradientAt(clamp((pos.getX(i) + 2.4) / 4.8, 0, 1), c).toArray(colors, i * 3)
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-    return geo
-  }, [])
-}
-
-// Puntas de los trazos: nodos brillantes, como la red del logo
-const JOINTS = (() => {
-  const seen = new Map()
-  for (const s of EMBLEM_STROKES) {
-    if (s.type !== 'line') continue
-    for (const [x, y] of [s.a, s.b]) seen.set(`${x},${y}`, [x, y])
-  }
-  return [...seen.values()]
-})()
-
-function Emblem({ state }) {
-  const group = useRef()
-  const tubes = useRef()
-  const joints = useRef()
-  const geometry = useEmblemGeometry()
-
-  useLayoutEffect(() => {
-    const m = new THREE.Matrix4()
-    const c = new THREE.Color()
-    JOINTS.forEach(([x, y], i) => {
-      joints.current.setMatrixAt(i, m.makeTranslation(x, y, 0))
-      joints.current.setColorAt(i, gradientAt(clamp((x + 2.4) / 4.8, 0, 1), c).lerp(new THREE.Color('#ffffff'), 0.45))
-    })
-    joints.current.instanceMatrix.needsUpdate = true
-    joints.current.instanceColor.needsUpdate = true
-  }, [])
-
-  useFrame((_, delta) => {
-    const { p, t, pointer, camZ } = state.current
-    const g = group.current
-    // Se mece suave, mira un poco hacia el mouse y gira al acercarse
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, Math.sin(t * 0.35) * 0.16 + pointer.x * 0.28, 3, delta)
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -pointer.y * 0.16, 3, delta)
-    g.rotation.z = smoothstep(0.15, 0.6, p) * -0.5
-    // Al inicio queda pequeño sobre el título; al bajar crece y se centra
-    const grow = smoothstep(0.02, 0.28, p)
-    g.position.y = lerp(3, 0.6, grow)
-    g.scale.setScalar(lerp(0.62, 1, grow))
-    // Se desvanece cuando la cámara lo atraviesa
-    // Un poco más tenue al inicio; brilla al acercarse
-    const fade = smoothstep(0.15, 1.6, camZ) * lerp(0.8, 1, smoothstep(0, 0.16, p))
-    tubes.current.material.opacity = fade
-    joints.current.material.opacity = fade
-    g.visible = fade > 0.001
-  })
-
-  return (
-    <group ref={group} position={[0, 3, 0]} scale={0.62}>
-      <mesh ref={tubes} geometry={geometry}>
-        <meshBasicMaterial vertexColors color={[1.05, 1.05, 1.05]} {...additive} />
-      </mesh>
-      <instancedMesh ref={joints} args={[null, null, JOINTS.length]}>
-        <sphereGeometry args={[0.12, 16, 12]} />
-        <meshBasicMaterial color={[1.3, 1.3, 1.3]} {...additive} />
-      </instancedMesh>
-    </group>
-  )
-}
 
 /* ───────────── Niebla de neón: capas de nubes que la cámara atraviesa ───────────── */
 
@@ -331,7 +241,7 @@ function Flight({ progress, animate, isMobile }) {
   return (
     <>
       <Fog count={isMobile ? 30 : 64} state={state} />
-      <Emblem state={state} />
+      <CrystalEmblem state={state} />
       <DeepSpace state={state} isMobile={isMobile} />
     </>
   )

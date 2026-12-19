@@ -90,7 +90,7 @@ export default function Hero({ reducedMotion, isMobile }) {
       {/* Viñeta para que el texto se lea sobre el 3D */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--color-ink)_85%)]" />
 
-      <div className={`hero-content pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-5 text-center ${use3D ? 'pt-[24svh] sm:pt-[28svh]' : 'pt-16'}`}>
+      <div className={`hero-content pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-5 text-center ${use3D ? 'pt-[28svh]' : 'pt-16'}`}>
         {/* Con 3D el emblema está en la escena; sin 3D se muestra la imagen del logo */}
         {!use3D && <Emblem className="hero-emblem mb-6 w-[clamp(120px,24vw,230px)] drop-shadow-[0_0_40px_rgba(123,92,255,0.35)]" />}
 

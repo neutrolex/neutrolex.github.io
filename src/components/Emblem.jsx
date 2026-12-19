@@ -8,13 +8,13 @@ export default function Emblem({ className = '', alt = '' }) {
   return (
     <span
       className={`relative block aspect-square overflow-hidden rounded-full ${className}`}
-      style={{ maskImage: 'radial-gradient(circle, #000 88%, transparent 100%)' }}
+      style={{ maskImage: 'radial-gradient(circle, #000 90%, transparent 100%)' }}
     >
       <img
         src={logo}
         alt={alt}
         className="pointer-events-none absolute max-w-none select-none mix-blend-screen"
-        style={{ width: '150.6%', left: '-25.3%', top: '-17.2%' }}
+        style={{ width: '142.2%', left: '-21.1%', top: '-11.8%' }}
         draggable="false"
       />
     </span>

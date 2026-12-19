@@ -57,7 +57,7 @@ Motivo gráfico: la **red de nodos conectados** del logo (se usa en el 3D del in
 
 ## Estructura de la página
 1. **Inicio (hero)**: "NEUTRO - LEX" + garantías cortas sobre un vuelo 3D (`NeonFlight.jsx`): al bajar, la cámara
-   atraviesa niebla de neón hacia el emblema en tubos de neón, el nombre se abre a los costados y se llega a un
+   atraviesa niebla de neón hacia el emblema (N de cristal, `CrystalEmblem.jsx`; medidas en `src/lib/emblem.js`), el nombre se abre a los costados y se llega a un
    espacio oscuro con la red de nodos. Sin WebGL se usa la red en Canvas 2D (`NetworkCanvas.jsx`, probar con `?sin3d`).
 2. **Cinta de rubros** (marquee), 3. **¿Te pasa esto?** (problema → solución),
 4. **Así podría verse tu negocio**: maquetas animadas de página, sistema y app (negocio ficticio).
