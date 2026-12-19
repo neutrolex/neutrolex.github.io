@@ -25,6 +25,7 @@ export default class SafeScene extends Component {
 
   componentDidCatch(error) {
     console.warn('No se pudo mostrar el 3D, se usa la versión 2D:', error)
+    this.props.onError?.(error)
   }
 
   render() {

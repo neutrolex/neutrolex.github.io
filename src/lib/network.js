@@ -24,7 +24,7 @@ function gradientAt(t, out, i) {
  * Trazos del emblema del logo (anillo, N, triángulo y barra), medidos sobre la imagen
  * y pasados a unidades 3D. Radio del anillo = 2.3.
  */
-const EMBLEM_STROKES = [
+export const EMBLEM_STROKES = [
   { type: 'ring', r: 2.3 },
   { type: 'line', a: [-0.78, -1.52], b: [-0.78, 1.29] }, // N: palo izquierdo
   { type: 'line', a: [-0.78, 1.29], b: [0.79, -1.52] }, // N: diagonal
