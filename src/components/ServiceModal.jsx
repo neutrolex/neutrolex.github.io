@@ -96,7 +96,7 @@ export default function ServiceModal({ serviceId, currency, onCurrencyChange, on
                       )}
                     </div>
 
-                    <p className="mt-5 font-display text-3xl text-white">{formatPrice(plan.price, currency)}</p>
+                    <p className="mt-5 font-display text-3xl font-bold text-white">{formatPrice(plan.price, currency)}</p>
                     <p className="mt-1 text-sm text-cyan">+ {formatPrice(plan.monthly, currency)} al mes</p>
 
                     <p className="mt-4 flex items-center gap-2 text-sm text-mist">

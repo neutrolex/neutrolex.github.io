@@ -56,10 +56,16 @@ Tema **oscuro**, estilo neón.
 Motivo gráfico: la **red de nodos conectados** del logo (se usa en el 3D del inicio).
 
 ## Estructura de la página
-1. **Inicio (hero)**: "NEUTRO - LEX" + logo + red de partículas 3D.
-2. **Servicios**: 3 tarjetas (Sistemas web, Páginas web, Apps móviles). Al hacer clic
-   se abre un **modal** (sin cambiar la URL) con descripción y **3 planes**.
-3. **Proceso de trabajo**, 4. **Sobre mí**, 5. **Preguntas frecuentes**, 6. **Contacto**.
+1. **Inicio (hero)**: "NEUTRO - LEX" + logo + red de partículas 3D + garantías cortas.
+2. **Cinta de rubros** (marquee), 3. **¿Te pasa esto?** (problema → solución),
+4. **Así podría verse tu negocio**: maquetas animadas de página, sistema y app (negocio ficticio).
+5. **Servicios**: 3 filas (Páginas web, Sistemas web, Apps móviles). Al hacer clic
+   se abre un **modal** (sin cambiar la URL) con descripción y **3 planes**; debajo,
+   guía "¿Cuál necesito?" y condiciones de pago.
+6. **Proceso de trabajo**, 7. **Sobre mí**, 8. **Preguntas frecuentes**,
+9. **Contacto** (formulario que abre WhatsApp + botones).
+
+Tipografía: **Unbounded** (títulos, 600–700) + **Instrument Sans** (texto), desde Google Fonts.
 
 ## Contenido y precios
 - Todos los textos, planes y precios viven en **`src/data/content.js`**.

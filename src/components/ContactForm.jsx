@@ -25,7 +25,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mx-auto mt-12 grid max-w-3xl gap-4 rounded-3xl border border-line bg-ink-2 p-5 text-left sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="spotlight mx-auto mt-12 grid max-w-3xl gap-4 rounded-3xl border border-line bg-ink-2 p-5 text-left sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm text-mist">
           Tu nombre
@@ -57,7 +57,7 @@ export default function ContactForm() {
       )}
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
         <p className="text-sm text-mist">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-        <button type="submit" className="btn btn-primary w-full sm:w-auto">
+        <button type="submit" data-magnetic className="btn btn-primary w-full sm:w-auto">
           <WhatsAppIcon className="size-5" />
           Enviar por WhatsApp
         </button>

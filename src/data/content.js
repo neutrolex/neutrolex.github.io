@@ -168,6 +168,68 @@ export const SERVICES = [
   },
 ];
 
+// Garantías cortas que se ven en el inicio, debajo de los botones
+export const HERO_PERKS = ['Cotización gratis', 'Pagas el 50% al final', '30 días de garantía']
+
+// Rubros que pasan en la cinta animada
+export const INDUSTRIES = [
+  'Restaurantes',
+  'Tiendas',
+  'Consultorios',
+  'Gimnasios',
+  'Academias',
+  'Talleres',
+  'Inmobiliarias',
+  'Salones de belleza',
+  'Deliverys',
+  'Profesionales independientes',
+]
+
+// "¿Te pasa esto?": problema del cliente → cómo lo resuelvo
+export const PAINS = [
+  {
+    problem: 'Respondes las mismas preguntas por WhatsApp todo el día',
+    solution: 'Una página con tus servicios, precios y horarios responde por ti, incluso de madrugada.',
+  },
+  {
+    problem: 'Llevas tus ventas o tu inventario en un cuaderno o en Excel',
+    solution: 'Un sistema te dice cuánto vendiste, qué falta y cuánto ganas, con un clic.',
+  },
+  {
+    problem: 'Tus clientes te buscan en Google y no te encuentran',
+    solution: 'Tu negocio aparece en internet con una página rápida, clara y con tu marca.',
+  },
+  {
+    problem: 'Pierdes pedidos y reservas entre tantos mensajes',
+    solution: 'Una app ordena tus pedidos y le avisa a tu cliente cuando está listo.',
+  },
+]
+
+// "Así podría verse tu negocio": paneles con scroll horizontal (ejemplos con un negocio ficticio)
+export const SHOWCASE = [
+  {
+    id: 'paginas',
+    word: 'WEB',
+    label: 'Página web',
+    title: 'Una página que trabaja por ti',
+    text: 'Muestra tus productos, precios y horarios, y lleva a cada visitante directo a tu WhatsApp.',
+  },
+  {
+    id: 'sistemas',
+    word: 'SISTEMAS',
+    label: 'Sistema web',
+    title: 'Tus números, siempre a la vista',
+    text: 'Ventas del día, productos por agotarse y pedidos pendientes, desde la computadora o el celular.',
+  },
+  {
+    id: 'apps',
+    word: 'APPS',
+    label: 'App móvil',
+    title: 'Tu negocio en el celular de tus clientes',
+    text: 'Pedidos, reservas y avisos al instante, con tu marca en la pantalla de su teléfono.',
+  },
+]
+
 // Guía rápida: "¿Cuál necesito?" → lleva al servicio indicado
 export const GUIDE = [
   { need: 'Quiero que me encuentren en internet y me escriban', serviceId: 'paginas' },

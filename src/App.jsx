@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Marquee from './components/Marquee'
+import Pains from './components/Pains'
+import Showcase from './components/Showcase'
 import Services from './components/Services'
 import ServiceModal from './components/ServiceModal'
 import Process from './components/Process'
@@ -8,6 +11,7 @@ import About from './components/About'
 import Faq from './components/Faq'
 import Contact from './components/Contact'
 import WhatsAppIcon from './components/WhatsAppIcon'
+import Ambient from './components/Ambient'
 import { useLenis, usePrefersReducedMotion } from './hooks/useLenis'
 import { whatsappLink } from './data/content'
 
@@ -46,11 +50,14 @@ export default function App() {
       <Nav currency={currency} onCurrencyChange={setCurrency} />
       <main>
         <Hero reducedMotion={reducedMotion} isMobile={isMobile} />
-        <Services currency={currency} onOpen={setOpenService} />
+        <Marquee />
+        <Pains reducedMotion={reducedMotion} />
+        <Showcase reducedMotion={reducedMotion} />
+        <Services currency={currency} onOpen={setOpenService} reducedMotion={reducedMotion} />
         <Process reducedMotion={reducedMotion} />
         <About />
         <Faq />
-        <Contact />
+        <Contact reducedMotion={reducedMotion} />
       </main>
 
       <ServiceModal
@@ -71,6 +78,9 @@ export default function App() {
       >
         <WhatsAppIcon className="size-7" />
       </a>
+
+      {/* Luz del cursor, grano, botones magnéticos y títulos animados (va al final a propósito) */}
+      <Ambient reducedMotion={reducedMotion} />
     </>
   )
 }

@@ -15,11 +15,11 @@ export default function Nav({ currency, onCurrencyChange }) {
     <header className="fixed inset-x-0 top-0 z-40">
       <nav
         aria-label="Principal"
-        className="mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-full border border-line/70 bg-ink/70 py-2 pr-2 pl-3 backdrop-blur-md sm:mt-4 sm:mx-4 lg:mx-auto"
+        className="mx-auto mt-3 flex max-w-7xl items-center justify-between gap-3 rounded-full border border-line/70 bg-ink/70 py-2 pr-2 pl-3 backdrop-blur-md sm:mt-4 sm:mx-4 lg:mx-auto"
       >
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="NEUTRO - LEX, ir al inicio">
           <Emblem className="size-9" />
-          <span className="hidden font-display text-sm tracking-[0.08em] text-silver sm:inline">NEUTRO - LEX</span>
+          <span className="hidden font-display text-sm font-bold tracking-[0.04em] text-silver sm:inline">NEUTRO - LEX</span>
         </a>
 
         <ul className="hidden items-center gap-7 text-[0.95rem] text-mist md:flex">

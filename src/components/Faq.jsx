@@ -3,9 +3,9 @@ import { FAQ } from '../data/content'
 
 export default function Faq() {
   return (
-    <section id="preguntas" className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:py-32 md:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <h2 className="text-[clamp(1.7rem,4vw,2.9rem)] text-silver">Preguntas frecuentes</h2>
+    <section id="preguntas" className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 md:grid-cols-[0.8fr_1.2fr] lg:px-12">
+      <div className="self-start md:sticky md:top-32">
+        <h2 className="reveal-title text-[clamp(1.9rem,4.6vw,3.6rem)] text-silver">Preguntas frecuentes</h2>
         <p className="mt-4 text-mist">¿No encuentras tu respuesta? Escríbeme y te respondo el mismo día.</p>
       </div>
 

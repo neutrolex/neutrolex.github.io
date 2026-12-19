@@ -4,7 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Emblem from './Emblem'
 import WhatsAppIcon from './WhatsAppIcon'
-import { BRAND, whatsappLink } from '../data/content'
+import { Check } from 'lucide-react'
+import { BRAND, HERO_PERKS, whatsappLink } from '../data/content'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -35,19 +36,21 @@ export default function Hero({ reducedMotion, isMobile }) {
         .from('.hero-sub', { y: 18, opacity: 0, duration: 0.7 }, '-=0.45')
         .from('.hero-cta > *', { y: 14, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.4')
 
-      // Al bajar: el contenido sube y se desvanece, la red 3D se abre
-      gsap.to('.hero-content', {
-        yPercent: -18,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-          onUpdate: (self) => (progress.current = self.progress),
-        },
-      })
+      // Al bajar (el inicio queda fijo): el texto se va, la red forma el emblema y aparece la frase final
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true,
+            onUpdate: (self) => (progress.current = self.progress),
+          },
+        })
+        .to('.hero-content', { yPercent: -14, opacity: 0, duration: 0.3 }, 0)
+        .fromTo('.hero-caption', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, 0.72)
+        .to('.hero-hint', { opacity: 0, duration: 0.1 }, 0)
     },
     { scope: root, dependencies: [reducedMotion] },
   )
@@ -55,7 +58,8 @@ export default function Hero({ reducedMotion, isMobile }) {
   const words = BRAND.name.split(' ')
 
   return (
-    <section ref={root} id="inicio" className="relative h-[100svh] min-h-[600px] overflow-hidden">
+    <section ref={root} id="inicio" className={`relative ${reducedMotion ? 'h-[100svh]' : 'h-[230svh]'}`}>
+      <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
       <div className="absolute inset-0">
         <Suspense fallback={null}>
           <NetworkScene progress={progress} active={active} reducedMotion={reducedMotion} isMobile={isMobile} />
@@ -67,7 +71,7 @@ export default function Hero({ reducedMotion, isMobile }) {
       <div className="hero-content pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-5 pt-16 text-center">
         <Emblem className="hero-emblem w-[clamp(120px,24vw,230px)] drop-shadow-[0_0_40px_rgba(123,92,255,0.35)]" />
 
-        <h1 aria-label={BRAND.name} className="mt-6 whitespace-nowrap text-[clamp(1.5rem,7.3vw,7rem)] tracking-[0.04em]">
+        <h1 aria-label={BRAND.name} className="mt-6 whitespace-nowrap text-[clamp(1.6rem,8.4vw,7.2rem)] font-bold tracking-[0.01em]">
           {words.map((word, wi) => (
             <span key={wi} aria-hidden="true" className="inline-block overflow-hidden whitespace-nowrap pb-[0.08em] align-bottom">
               {[...word].map((ch, ci) => (
@@ -83,19 +87,43 @@ export default function Hero({ reducedMotion, isMobile }) {
         <p className="hero-sub mt-5 max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] text-mist">{BRAND.tagline}</p>
 
         <div className="hero-cta pointer-events-auto mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <a href="#servicios" className="btn btn-primary">
+          <a href="#servicios" data-magnetic className="btn btn-primary">
             Ver servicios y precios
           </a>
           <a
             href={whatsappLink('Hola Neutro-Lex, vi tu página y quiero información sobre un proyecto.')}
             target="_blank"
             rel="noreferrer"
+            data-magnetic
             className="btn btn-ghost"
           >
             <WhatsAppIcon className="size-5 text-[#25d366]" />
             Escribir por WhatsApp
           </a>
         </div>
+
+        <ul className="hero-cta mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-mist">
+          {HERO_PERKS.map((perk) => (
+            <li key={perk} className="flex items-center gap-1.5">
+              <Check className="size-4 text-cyan" strokeWidth={2.5} />
+              {perk}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Frase que aparece cuando la red termina de formar el emblema */}
+      <p className="hero-caption pointer-events-none absolute inset-x-0 bottom-[12svh] z-10 px-5 text-center font-display text-[clamp(1.3rem,3.4vw,2.6rem)] font-bold text-silver opacity-0">
+        Conecto tu negocio con tus clientes.
+      </p>
+
+      {/* Indicador para hacer scroll */}
+      {!reducedMotion && (
+        <div className="hero-hint pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist sm:flex">
+          Desliza
+          <span className="h-10 w-px animate-pulse bg-gradient-to-b from-cyan to-transparent" />
+        </div>
+      )}
       </div>
     </section>
   )

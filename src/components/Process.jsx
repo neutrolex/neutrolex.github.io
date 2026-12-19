@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import BigWord from './BigWord'
 import { PROCESS } from '../data/content'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -30,9 +31,13 @@ export default function Process({ reducedMotion }) {
   )
 
   return (
-    <section id="proceso" ref={root} className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
+    <section id="proceso" ref={root} className="relative overflow-hidden">
+      <BigWord reducedMotion={reducedMotion} direction={1} className="top-8">
+        PASO A PASO
+      </BigWord>
+      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
       <div className="max-w-2xl">
-        <h2 className="text-[clamp(1.7rem,4vw,2.9rem)] text-silver">Cómo trabajo</h2>
+        <h2 className="reveal-title text-[clamp(1.9rem,4.6vw,3.6rem)] text-silver">Cómo trabajo</h2>
         <p className="mt-4 text-mist">Cuatro pasos, siempre con tu opinión en cada uno.</p>
       </div>
 
@@ -45,7 +50,7 @@ export default function Process({ reducedMotion }) {
         />
         {PROCESS.map((step, i) => (
           <li key={step.title} className="relative grid grid-cols-[auto_1fr] gap-5 md:block">
-            <span className="process-dot relative z-10 grid size-[2.8rem] place-items-center rounded-full border border-magenta bg-magenta font-display text-sm text-ink">
+            <span className="process-dot relative z-10 grid size-[2.8rem] place-items-center rounded-full border border-magenta bg-magenta font-display text-sm font-bold text-ink">
               {i + 1}
             </span>
             <div className="md:mt-6">
@@ -55,6 +60,7 @@ export default function Process({ reducedMotion }) {
           </li>
         ))}
       </ol>
+      </div>
     </section>
   )
 }
