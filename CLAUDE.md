@@ -22,7 +22,7 @@ los servicios y planes, y escriba por **WhatsApp** o **Gmail**.
 No agregar librerías nuevas sin preguntar al usuario.
 
 ## Qué skill usar según la tarea
-Las skills están en `C:\Users\60861\.claude\skills\`. Cargar solo las que toque:
+Las skills están en `~/.claude/skills/` (carpeta del usuario). Cargar solo las que toque:
 
 | Tarea | Skills |
 |---|---|

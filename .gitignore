@@ -25,3 +25,8 @@ dist-ssr
 
 # Configuración local de Claude Code
 .claude/
+
+# Claves y contraseñas: nunca se suben
+.env
+.env.*
+!.env.example
