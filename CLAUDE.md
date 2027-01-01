@@ -56,7 +56,7 @@ Tema **oscuro**, estilo neón.
 Cada servicio usa siempre su color (`color` en `content.js`): cian = páginas, violeta = sistemas, magenta = apps.
 Verde = escribir por WhatsApp. Botón claro = ver o navegar.
 
-**Que no parezca hecha con IA** (el dueño lo pidió varias veces). El 3D del inicio es lo único llamativo; el resto es sobrio.
+**Diseño sobrio y concreto, sin adornos genéricos.** El 3D del inicio es lo único llamativo; el resto es sobrio.
 No usar: degradados en botones o textos, brillos, grano, luz que sigue al cursor, palabras gigantes de fondo, cintas que
 se deslizan, tarjetas redondeadas iguales ni títulos que aparecen al bajar. Los ejemplos son negocios ficticios con su propio
 estilo (pastelería, bodega, barbería), no maquetas con los colores de la marca.
@@ -82,12 +82,12 @@ Tipografía: **Unbounded** (títulos, 600–700) + **Instrument Sans** (texto), 
   Los precios "desde" también están escritos en `index.html` (descripción y datos para Google): actualizarlos a la vez.
 - Cada plan lleva `why` (por qué cuesta eso) y `days` (días de trabajo, dibuja las barras). Del 2.º plan en adelante,
   `features` lista solo lo que se agrega al anterior.
-- No afirmar nada que no sea cierto: todavía no hay clientes, así que no poner testimonios, cifras ni "el más pedido".
-- El dueño es egresado reciente y se apoya en IA. La página dice lo primero; lo segundo no se publica salvo que él lo pida.
+- No afirmar nada que no sea cierto: nada de testimonios, cifras ni etiquetas como "el más pedido" sin respaldo real.
+- Este repositorio es público: no escribir aquí notas internas del negocio ni datos personales del dueño.
 - Moneda: **soles (S/) por defecto**, con botón para ver en **US$**. El tipo de cambio es
   fijo y está en `content.js` (`EXCHANGE_RATE`).
-- Cada plan muestra **"+ mensualidad"**. **No** explicar en la página que la mensualidad
-  es por hosting o dominio: el dueño lo explica por chat si preguntan.
+- Cada plan muestra **"+ mensualidad"**. **No** explicar en la página qué cubre la
+  mensualidad: el dueño lo explica por chat si preguntan.
 - Contacto: WhatsApp `51917605578`, correo `neutro.lex1@gmail.com`. Sin redes sociales por ahora.
 
 ## Reglas
