@@ -111,7 +111,7 @@ function Fog({ count, state }) {
         spin: (rand() - 0.5) * 0.06,
         drift: 0.2 + rand() * 0.5,
         phase: rand() * Math.PI * 2,
-        color: palette[Math.floor(rand() * palette.length)].clone().multiplyScalar(0.06 + rand() * 0.07),
+        color: palette[Math.floor(rand() * palette.length)].clone().multiplyScalar(0.026 + rand() * 0.036),
       }
     })
   }, [count])

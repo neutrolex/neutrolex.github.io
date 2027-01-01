@@ -7,63 +7,91 @@ export const CONTACT = {
   whatsapp: '51917605578', // código de país + número, sin "+" ni espacios
   whatsappDisplay: '+51 917 605 578',
   email: 'neutro.lex1@gmail.com',
+  greeting: 'Hola Neutro-Lex, vi tu página y quiero información sobre un proyecto.',
 };
 
-// Soles por cada dólar. Actualízalo cuando cambie el tipo de cambio.
-export const EXCHANGE_RATE = 3.75;
+// Soles por cada dólar. Actualízalo cuando cambie el tipo de cambio (revisado: diciembre de 2026).
+export const EXCHANGE_RATE = 3.5;
 
 export const BRAND = {
   name: 'NEUTRO - LEX',
-  tagline: 'Sistemas web, páginas web y apps móviles, hechos a la medida de tu negocio.',
+  tagline: 'Hago páginas web, sistemas y apps para negocios en Perú.',
 };
 
+// Frase que aparece al final del vuelo 3D, justo antes de los servicios
+export const HERO_CAPTION = '¿Qué necesita tu negocio?';
+
+/*
+  Cada servicio:
+    what         qué es, en palabras simples
+    forYou       señales de que el cliente lo necesita
+    whyPrice     por qué cuesta más o menos que los otros servicios
+    notIncluded  lo que no entra en el precio (evita malentendidos)
+  Cada plan:
+    days         días de trabajo aproximados (dibuja las barras de "Por qué no todo cuesta igual")
+    delivery     el mismo tiempo, como lo lee el cliente
+    why          por qué cuesta eso
+    features     en el 2.º y 3.er plan, solo lo que se AGREGA al plan anterior
+*/
 export const SERVICES = [
   {
     id: 'paginas',
     title: 'Páginas web',
-    summary: 'Tu negocio en internet, con un diseño que se ve bien en el celular y lleva a tus clientes directo a tu WhatsApp.',
-    description:
-      'Una página para que te encuentren, sepan qué ofreces y te escriban. La diseño desde cero para tu marca, rápida y lista para compartir en tus redes.',
-    ideal: 'Emprendimientos, profesionales independientes, tiendas y restaurantes.',
+    color: '#3ad8ff',
+    what: 'Un lugar en internet donde tus clientes ven qué vendes, cuánto cuesta y cómo escribirte.',
+    forYou: [
+      'Respondes las mismas preguntas por WhatsApp todo el día',
+      'Solo tienes Facebook o TikTok y quieres verte más serio',
+      'Quieres mandar un solo enlace con todo tu catálogo',
+    ],
+    whyPrice: 'Es lo más económico porque solo muestra información: no guarda datos ni maneja usuarios.',
+    notIncluded:
+      'No incluye sesión de fotos ni tienda con carrito y pagos en línea (eso ya es un sistema). Tampoco puedo prometerte el primer lugar en Google: nadie puede.',
     plans: [
       {
         name: 'Básica',
         price: 100,
-        monthly: 25,
+        monthly: 20,
+        days: 4,
         delivery: '3 a 5 días',
+        why: 'Es la más económica porque parto de un diseño base y lo adapto con tus colores, textos y fotos.',
         features: [
-          '1 página con tu información y servicios',
-          'Diseño adaptado al celular',
-          'Botón directo a tu WhatsApp',
-          'Enlace a tus redes sociales',
+          'Una sola página con tus productos o servicios, precios y horario',
+          'Se ve bien en celular y en computadora',
+          'Botón que abre tu WhatsApp',
+          'Enlaces a tus redes sociales',
+          '1 ronda de cambios',
         ],
       },
       {
         name: 'Profesional',
         price: 250,
-        monthly: 35,
+        monthly: 30,
+        days: 8,
         delivery: '1 a 2 semanas',
-        featured: true,
+        recommended: true,
+        why: 'Cuesta más porque son varias secciones por diseñar y llenar, y tu página tiene su propia dirección.',
         features: [
-          'Hasta 5 secciones (inicio, servicios, galería, nosotros, contacto)',
-          'Animaciones al hacer scroll',
+          'Hasta 5 secciones con menú: inicio, productos, galería, nosotros y contacto',
+          'Tu propia dirección, como tunegocio.com',
           'Formulario de contacto',
-          'Mapa de ubicación de Google',
-          'Dominio propio (tunegocio.com)',
+          'Mapa para que sepan cómo llegar',
+          '2 rondas de cambios',
         ],
       },
       {
         name: 'Premium',
         price: 500,
-        monthly: 45,
-        delivery: '2 a 3 semanas',
+        monthly: 40,
+        days: 15,
+        delivery: '3 semanas',
+        why: 'Cuesta más porque no uso un diseño base: diseño, programo y pruebo cada parte solo para tu marca.',
         features: [
-          'Diseño 100% a medida de tu marca',
-          'Animaciones 3D como las de esta página',
-          'Hasta 8 secciones',
-          'Optimización para aparecer en Google (SEO básico)',
-          'Estadísticas de visitas',
-          '2 rondas de cambios incluidas',
+          'Diseño hecho desde cero, hasta 8 secciones',
+          'Inicio animado en 3D, como el de esta página',
+          'Preparada para que Google la encuentre',
+          'Reporte de cuántas personas la visitan',
+          '3 rondas de cambios',
         ],
       },
     ],
@@ -71,48 +99,60 @@ export const SERVICES = [
   {
     id: 'sistemas',
     title: 'Sistemas web',
-    summary: 'Herramientas para organizar tu negocio: ventas, inventario, citas o clientes, desde cualquier navegador.',
-    description:
-      'Un sistema a tu medida para dejar el cuaderno y el Excel. Tú y tu equipo entran con usuario y contraseña desde la computadora o el celular, y toda la información queda en un solo lugar.',
-    ideal: 'Tiendas, consultorios, talleres, academias y negocios con varios trabajadores.',
+    color: '#9d86ff',
+    what: 'Un programa que tú y tus trabajadores abren desde el navegador para registrar ventas, inventario o citas.',
+    forYou: [
+      'Llevas las cuentas en un cuaderno o en Excel',
+      'No sabes con certeza cuánto stock te queda',
+      'Atienden varias personas y la información se cruza',
+    ],
+    whyPrice: 'Cuesta más que una página porque guarda tu información, hace cálculos y controla quién puede ver o cambiar cada cosa.',
+    notIncluded:
+      'No incluye equipos, como impresoras o lectores de código, ni las comisiones que cobran los servicios de pago o de facturación.',
     plans: [
       {
         name: 'Inicial',
-        price: 900,
-        monthly: 60,
+        price: 700,
+        monthly: 50,
+        days: 18,
         delivery: '3 a 4 semanas',
+        why: 'Es el más económico porque resuelve una sola tarea de tu negocio.',
         features: [
-          '1 módulo a elegir (ventas, inventario, citas o clientes)',
-          'Acceso con usuario y contraseña',
+          '1 módulo a elegir: ventas, inventario, citas o clientes',
+          'Entras con usuario y contraseña',
           'Hasta 3 usuarios',
-          'Reportes básicos',
+          'Reporte del día y del mes',
         ],
       },
       {
         name: 'Negocio',
-        price: 1800,
-        monthly: 80,
-        delivery: '5 a 7 semanas',
-        featured: true,
+        price: 1400,
+        monthly: 70,
+        days: 28,
+        delivery: '5 a 6 semanas',
+        recommended: true,
+        why: 'Cuesta más porque los módulos trabajan juntos y hay que probar que las cuentas siempre cuadren.',
         features: [
-          'Hasta 3 módulos conectados entre sí',
-          'Roles y permisos (administrador, vendedor…)',
-          'Usuarios ilimitados',
-          'Reportes y exportación a Excel',
-          'Capacitación para tu equipo',
+          '3 módulos conectados: si vendes algo, se descuenta del inventario',
+          'Permisos distintos para ti y para tus trabajadores',
+          'Hasta 10 usuarios',
+          'Descarga tus reportes en Excel',
+          'Te enseño a usarlo, a ti y a tu equipo',
         ],
       },
       {
         name: 'Avanzado',
-        price: 3500,
-        monthly: 120,
+        price: 2600,
+        monthly: 100,
+        days: 50,
         delivery: '2 a 3 meses',
+        why: 'Cuesta más porque primero estudio cómo trabajas y luego construyo cada parte a tu manera.',
         features: [
-          'Módulos ilimitados, diseñados según tu proceso',
-          'Panel con gráficos de tu negocio',
-          'Conexión con otros servicios (pagos, facturación, correo)',
-          'Copias de seguridad automáticas',
-          'Soporte prioritario',
+          'Hasta 6 módulos, armados según tu forma de trabajar',
+          'Gráficos para ver cómo va tu negocio',
+          'Conexión con un servicio externo, como pagos con tarjeta o facturación electrónica',
+          'Copia de seguridad automática todos los días',
+          'Usuarios sin límite',
         ],
       },
     ],
@@ -120,182 +160,142 @@ export const SERVICES = [
   {
     id: 'apps',
     title: 'Apps móviles',
-    summary: 'Tu propia aplicación para Android y iPhone, para que tus clientes compren, reserven o te sigan desde el celular.',
-    description:
-      'Una app con tu marca en el celular de tus clientes. Puede mostrar tu catálogo, recibir pedidos o reservas y enviarles avisos con tus novedades.',
-    ideal: 'Negocios con clientes frecuentes, deliverys, gimnasios, servicios por reserva.',
+    color: '#ff5cb3',
+    what: 'Una aplicación con tu marca que tus clientes instalan en su celular para ver, pedir o reservar.',
+    forYou: [
+      'Tienes clientes que te compran seguido',
+      'Se te pierden pedidos o reservas entre tantos chats',
+      'Quieres avisarles de una oferta sin depender de las redes',
+    ],
+    whyPrice: 'Es lo que más cuesta porque se instala: hay que probarla en distintos celulares y cumplir las reglas de cada tienda de apps.',
+    notIncluded:
+      'No incluye las comisiones de los pagos con tarjeta. Google y Apple revisan cada app antes de publicarla y ese tiempo no depende de mí.',
     plans: [
       {
         name: 'Básica',
-        price: 1200,
-        monthly: 60,
+        price: 900,
+        monthly: 50,
+        days: 22,
         delivery: '4 a 5 semanas',
+        why: 'Es la más económica porque solo muestra tu catálogo: no guarda cuentas ni pedidos.',
         features: [
-          'App para Android',
+          'App para Android con tu logo y tus colores',
           'Hasta 5 pantallas',
-          'Catálogo de productos o servicios',
-          'Botón de contacto por WhatsApp',
+          'Catálogo con fotos y precios',
+          'Botón que abre tu WhatsApp',
+          'Se instala con un enlace que tú compartes',
         ],
       },
       {
         name: 'Pro',
-        price: 2500,
-        monthly: 90,
-        delivery: '6 a 8 semanas',
-        featured: true,
+        price: 1900,
+        monthly: 80,
+        days: 37,
+        delivery: '7 a 8 semanas',
+        recommended: true,
+        why: 'Cuesta más porque son dos programas: la app de tus clientes y el panel donde tú los atiendes.',
         features: [
-          'App para Android y iPhone',
-          'Registro e inicio de sesión de clientes',
-          'Pedidos o reservas desde la app',
-          'Notificaciones en el celular',
-          'Panel web para administrar el contenido',
+          'Tus clientes crean su cuenta',
+          'Piden o reservan desde la app',
+          'Reciben avisos en su celular',
+          'Panel web para que veas y atiendas los pedidos',
+          'Publicada en Google Play',
         ],
       },
       {
         name: 'Premium',
-        price: 5000,
-        monthly: 150,
-        delivery: '2 a 3 meses',
+        price: 3600,
+        monthly: 120,
+        days: 60,
+        delivery: '3 meses',
+        why: 'Cuesta más porque hay que prepararla y probarla en dos tipos de celular, y cobrar dentro de la app exige más cuidado.',
         features: [
-          'Todo lo del plan Pro',
+          'También para iPhone',
+          'Publicada en Google Play y en App Store',
           'Pagos dentro de la app',
-          'Mapa y seguimiento de pedidos',
-          'Diseño y animaciones a medida',
-          'Publicación en Google Play y App Store',
+          'Mapa con el avance del pedido',
+          'Diseño y animaciones hechos desde cero',
         ],
       },
     ],
   },
 ];
 
-// Garantías cortas que se ven en el inicio, debajo de los botones
-export const HERO_PERKS = ['Cotización gratis', 'Pagas el 50% al final', '30 días de garantía']
+// "Por qué no todo cuesta igual": qué hay que construir en cada servicio.
+// El orden de `cells` es el de SERVICES: página, sistema, app. false = no lleva.
+export const BUILD_TABLE = [
+  { work: 'Diseñar las pantallas', cells: ['Sí', 'Sí', 'Sí'] },
+  { work: 'Guardar ventas, clientes o pedidos', cells: [false, 'Sí', 'Desde Pro'] },
+  { work: 'Cuentas con usuario y contraseña', cells: [false, 'Sí', 'Desde Pro'] },
+  { work: 'Un panel para que tú lo manejes', cells: [false, 'Sí', 'Desde Pro'] },
+  { work: 'Instalarla en distintos celulares', cells: [false, false, 'Sí'] },
+  { work: 'Publicarla en la tienda de apps', cells: [false, false, 'Desde Pro'] },
+];
 
-// Rubros que pasan en la cinta animada
-export const INDUSTRIES = [
-  'Restaurantes',
-  'Tiendas',
-  'Consultorios',
-  'Gimnasios',
-  'Academias',
-  'Talleres',
-  'Inmobiliarias',
-  'Salones de belleza',
-  'Deliverys',
-  'Profesionales independientes',
-]
-
-// "¿Te pasa esto?": problema del cliente → cómo lo resuelvo
-export const PAINS = [
-  {
-    problem: 'Respondes las mismas preguntas por WhatsApp todo el día',
-    solution: 'Una página con tus servicios, precios y horarios responde por ti, incluso de madrugada.',
-  },
-  {
-    problem: 'Llevas tus ventas o tu inventario en un cuaderno o en Excel',
-    solution: 'Un sistema te dice cuánto vendiste, qué falta y cuánto ganas, con un clic.',
-  },
-  {
-    problem: 'Tus clientes te buscan en Google y no te encuentran',
-    solution: 'Tu negocio aparece en internet con una página rápida, clara y con tu marca.',
-  },
-  {
-    problem: 'Pierdes pedidos y reservas entre tantos mensajes',
-    solution: 'Una app ordena tus pedidos y le avisa a tu cliente cuando está listo.',
-  },
-]
-
-// "Así podría verse tu negocio": paneles con scroll horizontal (ejemplos con un negocio ficticio)
-export const SHOWCASE = [
-  {
-    id: 'paginas',
-    word: 'WEB',
-    label: 'Página web',
-    title: 'Una página que trabaja por ti',
-    text: 'Muestra tus productos, precios y horarios, y lleva a cada visitante directo a tu WhatsApp.',
-  },
-  {
-    id: 'sistemas',
-    word: 'SISTEMAS',
-    label: 'Sistema web',
-    title: 'Tus números, siempre a la vista',
-    text: 'Ventas del día, productos por agotarse y pedidos pendientes, desde la computadora o el celular.',
-  },
-  {
-    id: 'apps',
-    word: 'APPS',
-    label: 'App móvil',
-    title: 'Tu negocio en el celular de tus clientes',
-    text: 'Pedidos, reservas y avisos al instante, con tu marca en la pantalla de su teléfono.',
-  },
-]
-
-// Guía rápida: "¿Cuál necesito?" → lleva al servicio indicado
-export const GUIDE = [
-  { need: 'Quiero que me encuentren en internet y me escriban', serviceId: 'paginas' },
-  { need: 'Quiero ordenar mis ventas, inventario o citas', serviceId: 'sistemas' },
-  { need: 'Quiero que mis clientes compren o reserven desde su celular', serviceId: 'apps' },
-]
-
-// Condiciones que se muestran debajo de los servicios. Revisa que todas las puedas cumplir.
-export const TERMS = [
-  { title: 'Cotización gratis', text: 'Te digo el precio exacto antes de empezar, sin compromiso.' },
-  { title: '50% al inicio, 50% al entregar', text: 'Pagas la segunda mitad cuando ya ves tu proyecto funcionando.' },
-  { title: 'Yape, Plin o transferencia', text: 'Paga como te sea más cómodo.' },
-  { title: '30 días de garantía', text: 'Si algo falla después de la entrega, lo corrijo sin costo.' },
-]
-
+// Revisa que puedas cumplir cada paso y cada condición
 export const PROCESS = [
   {
-    title: 'Me cuentas tu idea',
-    text: 'Conversamos por WhatsApp o llamada sobre tu negocio y lo que necesitas. Sin compromiso.',
+    title: 'Me escribes',
+    text: 'Me cuentas qué vendes y qué necesitas. Si no sabes qué plan elegir, lo vemos juntos.',
+    pay: 'Gratis',
   },
   {
-    title: 'Te muestro el diseño',
-    text: 'Preparo una propuesta visual para que veas cómo quedará antes de programar.',
+    title: 'Te mando la propuesta',
+    text: 'Recibes por escrito qué incluye, cuánto cuesta y para cuándo estará listo.',
+    pay: 'Si aceptas, pagas el 50%',
   },
   {
-    title: 'Lo construyo',
-    text: 'Desarrollo tu proyecto y te envío avances para que opines en cada etapa.',
+    title: 'Lo construyo y lo vas viendo',
+    text: 'Te envío los avances para que pidas cambios antes de que esté terminado.',
+    pay: 'No pagas nada',
   },
   {
-    title: 'Lo publico y te acompaño',
-    text: 'Lo dejo funcionando en internet y sigo disponible para soporte y mejoras.',
+    title: 'Lo apruebas y lo publico',
+    text: 'Lo revisas, lo dejo funcionando y te explico cómo usarlo.',
+    pay: 'Pagas el otro 50%',
   },
 ];
 
+export const PROCESS_NOTE =
+  'Puedes pagar con Yape, Plin o transferencia. Tienes 30 días de garantía: si algo falla, lo arreglo sin costo.';
+
 export const ABOUT = {
-  title: 'Hola, soy Neutro-Lex',
+  title: 'Por qué cobro menos que una agencia',
   paragraphs: [
-    'Soy desarrollador de software en Perú. Creo páginas web, sistemas y aplicaciones para negocios que quieren crecer con tecnología, sin pagar precios de agencia.',
-    'Trabajo directamente contigo, sin intermediarios: hablas con la misma persona que diseña y programa tu proyecto, desde la primera idea hasta que está funcionando.',
+    'Soy egresado de desarrollo de software, vivo en Perú y trabajo solo. Terminé la carrera hace poco y estoy formando mi cartera de clientes, así que prefiero un precio que puedas pagar y que después me recomiendes.',
+    'Tampoco tengo que cubrir una oficina, vendedores ni un equipo grande. Hablas conmigo de principio a fin, y si algo falla me escribes a mí.',
+    'Si tu proyecto es demasiado grande para una sola persona, te lo digo antes de cobrarte.',
   ],
 };
 
 export const FAQ = [
   {
-    q: '¿Cuánto demora mi proyecto?',
-    a: 'Depende del plan. Una página básica puede estar lista en 3 a 5 días; un sistema o una app toma de unas semanas a unos meses. Cada plan indica su tiempo aproximado.',
+    q: '¿Cuál me conviene?',
+    a: 'Si quieres que te conozcan y te escriban, una página web. Si quieres ordenar tus ventas, tu stock o tus citas, un sistema. Si tus clientes te compran seguido y quieres que pidan desde su celular, una app. Si tienes dudas, empieza por lo más simple.',
+  },
+  {
+    q: '¿El precio puede subir a mitad del proyecto?',
+    a: 'No. Antes de empezar te mando por escrito qué incluye y cuánto cuesta. Si después quieres agregar algo, te digo cuánto sería y tú decides.',
   },
   {
     q: '¿Cómo se paga?',
-    a: 'Normalmente 50% al empezar y 50% al entregar. Puedes pagar por Yape, Plin o transferencia bancaria. La mensualidad empieza cuando tu proyecto ya está publicado.',
+    a: 'La mitad al empezar y la otra mitad cuando lo apruebas, con Yape, Plin o transferencia. La mensualidad empieza cuando tu proyecto ya está publicado; si quieres saber qué cubre en tu caso, pregúntame por WhatsApp.',
   },
   {
-    q: '¿Puedo pedir cambios después?',
-    a: 'Sí. Durante el desarrollo revisamos juntos cada avance, y después de la entrega puedes pedirme mejoras o cambios cuando los necesites.',
+    q: '¿Puedo empezar con un plan y subir después?',
+    a: 'Sí. Se conserva lo que ya está hecho y te cotizo solo lo que falta.',
   },
   {
     q: '¿Qué necesito tener listo?',
-    a: 'Solo tu idea y, si los tienes, tu logo, fotos y textos. Si te falta algo, te ayudo a prepararlo.',
+    a: 'Tu logo, fotos y la lista de tus productos o servicios, si los tienes. Si te falta algo, te digo cómo conseguirlo o lo armamos juntos.',
   },
   {
-    q: '¿Trabajas con clientes fuera de Perú?',
-    a: 'Sí. Todo se coordina en línea y puedes ver los precios en dólares con el botón S/ | US$.',
+    q: '¿Puedo pedir cambios después de la entrega?',
+    a: 'Sí. Si es una falla, la corrijo sin costo durante los 30 días de garantía. Si es algo nuevo, te digo cuánto cuesta antes de hacerlo.',
   },
   {
-    q: '¿Y si no sé qué plan elegir?',
-    a: 'Escríbeme y cuéntame qué necesitas. Te recomiendo el plan que mejor encaje, o armamos uno a tu medida.',
+    q: '¿Atiendes fuera de Lima o de Perú?',
+    a: 'Sí, todo se coordina por WhatsApp o videollamada. Junto a los precios hay un botón para verlos en dólares.',
   },
 ];
 
@@ -308,7 +308,7 @@ export function formatPrice(soles, currency) {
   return `S/ ${soles.toLocaleString('en-US')}`;
 }
 
-export function whatsappLink(message) {
+export function whatsappLink(message = CONTACT.greeting) {
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 

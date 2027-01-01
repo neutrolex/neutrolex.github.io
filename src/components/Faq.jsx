@@ -3,20 +3,17 @@ import { FAQ } from '../data/content'
 
 export default function Faq() {
   return (
-    <section id="preguntas" className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-32 md:grid-cols-[0.8fr_1.2fr] lg:px-12">
-      <div className="self-start md:sticky md:top-32">
-        <h2 className="reveal-title text-[clamp(1.9rem,4.6vw,3.6rem)] text-silver">Preguntas frecuentes</h2>
-        <p className="mt-4 text-mist">¿No encuentras tu respuesta? Escríbeme y te respondo el mismo día.</p>
-      </div>
+    <section id="preguntas" className="wrap grid gap-x-16 gap-y-10 py-20 sm:py-28 md:grid-cols-[0.7fr_1.3fr]">
+      <h2 className="section-title self-start">Preguntas frecuentes</h2>
 
       <div className="border-t border-line">
         {FAQ.map((item) => (
           <details key={item.q} className="group border-b border-line">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-silver [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">
               {item.q}
-              <Plus className="size-5 shrink-0 text-cyan transition-transform duration-300 group-open:rotate-45" />
+              <Plus className="size-5 shrink-0 text-mist transition-transform duration-200 group-open:rotate-45" />
             </summary>
-            <p className="-mt-1 max-w-[62ch] pb-6 text-mist">{item.a}</p>
+            <p className="max-w-[64ch] pb-6 text-mist">{item.a}</p>
           </details>
         ))}
       </div>

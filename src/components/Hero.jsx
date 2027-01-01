@@ -6,16 +6,16 @@ import Emblem from './Emblem'
 import SafeScene, { hasWebGL } from './SafeScene'
 import NetworkCanvas from './NetworkCanvas'
 import WhatsAppIcon from './WhatsAppIcon'
-import { Check } from 'lucide-react'
-import { BRAND, HERO_PERKS, whatsappLink } from '../data/content'
+import { BRAND, HERO_CAPTION, SERVICES, formatPrice, whatsappLink } from '../data/content'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 // El 3D se carga aparte para que el texto aparezca de inmediato
 const NeonFlight = lazy(() => import('./NeonFlight'))
 const CAN_3D = hasWebGL()
+const MIN_PRICE = Math.min(...SERVICES.flatMap((s) => s.plans.map((p) => p.price)))
 
-export default function Hero({ reducedMotion, isMobile }) {
+export default function Hero({ currency, reducedMotion, isMobile }) {
   const root = useRef(null)
   const progress = useRef(0)
   const [active, setActive] = useState(true)
@@ -58,7 +58,6 @@ export default function Hero({ reducedMotion, isMobile }) {
             onUpdate: (self) => (progress.current = self.progress),
           },
         })
-        .to('.hero-hint', { opacity: 0, duration: 0.06 }, 0)
         .to('.hero-sub, .hero-cta, .hero-emblem', { opacity: 0, y: -30, duration: 0.14, stagger: 0.02 }, 0)
         .to('.hero-word-0', { xPercent: -150, opacity: 0, duration: 0.32, ease: 'power1.in' }, 0.03)
         .to('.hero-word-2', { xPercent: 150, opacity: 0, duration: 0.32, ease: 'power1.in' }, 0.03)
@@ -73,7 +72,7 @@ export default function Hero({ reducedMotion, isMobile }) {
   const sceneProps = { progress, active, reducedMotion, isMobile }
 
   return (
-    <section ref={root} id="inicio" className={`relative ${pinned ? 'h-[320svh]' : 'h-[100svh]'}`}>
+    <section ref={root} id="inicio" className={`relative ${pinned ? 'h-[210svh]' : 'h-[100svh]'}`}>
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
       <div className="absolute inset-0">
         {/* Vuelo 3D con WebGL; si el navegador no puede, la red en Canvas 2D */}
@@ -92,7 +91,7 @@ export default function Hero({ reducedMotion, isMobile }) {
 
       <div className={`hero-content pointer-events-none relative z-10 flex h-full flex-col items-center justify-center px-5 text-center ${use3D ? 'pt-[28svh]' : 'pt-16'}`}>
         {/* Con 3D el emblema está en la escena; sin 3D se muestra la imagen del logo */}
-        {!use3D && <Emblem className="hero-emblem mb-6 w-[clamp(120px,24vw,230px)] drop-shadow-[0_0_40px_rgba(123,92,255,0.35)]" />}
+        {!use3D && <Emblem className="hero-emblem mb-6 w-[clamp(120px,24vw,230px)]" />}
 
         <h1 aria-label={BRAND.name} className="whitespace-nowrap text-[clamp(1.6rem,8.4vw,7.2rem)] font-bold tracking-[0.01em]">
           {words.flatMap((word, wi) => [
@@ -100,7 +99,7 @@ export default function Hero({ reducedMotion, isMobile }) {
             wi > 0 && <span key={`gap-${wi}`} className="inline-block w-[0.4em]" />,
             <span key={wi} aria-hidden="true" className={`hero-word-${wi} inline-block overflow-hidden whitespace-nowrap pb-[0.08em] align-bottom`}>
               {[...word].map((ch, ci) => (
-                <span key={ci} className="hero-char chrome-text inline-block">
+                <span key={ci} className="hero-char inline-block text-white">
                   {ch}
                 </span>
               ))}
@@ -108,46 +107,25 @@ export default function Hero({ reducedMotion, isMobile }) {
           ])}
         </h1>
 
-        <p className="hero-sub mt-5 max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] text-mist">{BRAND.tagline}</p>
+        <p className="hero-sub mt-5 max-w-[32ch] text-[clamp(1.15rem,2.4vw,1.5rem)] leading-snug text-silver">
+          {BRAND.tagline} Desde {formatPrice(MIN_PRICE, currency)}.
+        </p>
 
-        <div className="hero-cta pointer-events-auto mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <a href="#servicios" data-magnetic className="btn btn-primary">
+        <div className="hero-cta pointer-events-auto mt-8 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+          <a href="#servicios" className="btn btn-light">
             Ver servicios y precios
           </a>
-          <a
-            href={whatsappLink('Hola Neutro-Lex, vi tu página y quiero información sobre un proyecto.')}
-            target="_blank"
-            rel="noreferrer"
-            data-magnetic
-            className="btn btn-ghost"
-          >
-            <WhatsAppIcon className="size-5 text-[#25d366]" />
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-line text-white">
+            <WhatsAppIcon className="size-5 text-whatsapp" />
             Escribir por WhatsApp
           </a>
         </div>
-
-        <ul className="hero-cta mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-mist">
-          {HERO_PERKS.map((perk) => (
-            <li key={perk} className="flex items-center gap-1.5">
-              <Check className="size-4 text-cyan" strokeWidth={2.5} />
-              {perk}
-            </li>
-          ))}
-        </ul>
       </div>
 
-      {/* Frase que aparece al llegar al espacio oscuro */}
-      <p className="hero-caption pointer-events-none absolute inset-x-0 bottom-[12svh] z-10 px-5 text-center font-display text-[clamp(1.3rem,3.4vw,2.6rem)] font-bold text-silver opacity-0">
-        Conecto tu negocio con tus clientes.
+      {/* Pregunta que aparece al llegar al espacio oscuro y da paso a los servicios */}
+      <p className="hero-caption pointer-events-none absolute inset-x-0 bottom-[12svh] z-10 px-5 text-center font-display text-[clamp(1.3rem,3.4vw,2.6rem)] font-semibold text-white opacity-0">
+        {HERO_CAPTION}
       </p>
-
-      {/* Indicador para hacer scroll */}
-      {pinned && (
-        <div className="hero-hint pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-mist sm:flex">
-          Desliza
-          <span className="h-10 w-px animate-pulse bg-gradient-to-b from-cyan to-transparent" />
-        </div>
-      )}
       </div>
     </section>
   )

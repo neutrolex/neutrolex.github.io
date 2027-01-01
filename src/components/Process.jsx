@@ -1,66 +1,24 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
-import BigWord from './BigWord'
-import { PROCESS } from '../data/content'
+import { PROCESS, PROCESS_NOTE } from '../data/content'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
-
-export default function Process({ reducedMotion }) {
-  const root = useRef(null)
-
-  useGSAP(
-    () => {
-      if (reducedMotion) return
-      // La línea de neón se dibuja con el scroll y va encendiendo cada paso
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: '.process-list', start: 'top 75%', end: 'bottom 55%', scrub: 0.6 },
-      })
-      tl.fromTo('.process-line', { scale: 0 }, { scale: 1, ease: 'none', duration: PROCESS.length })
-      gsap.utils.toArray('.process-dot').forEach((dot, i) => {
-        tl.fromTo(
-          dot,
-          { backgroundColor: '#0b0d18', borderColor: '#1c2036', color: '#9097b0' },
-          { backgroundColor: '#ff3fa4', borderColor: '#ff3fa4', color: '#05060a', duration: 0.3 },
-          i * 0.98,
-        )
-      })
-    },
-    { scope: root, dependencies: [reducedMotion] },
-  )
-
+/** Pasos del trabajo, con lo que se paga en cada uno. */
+export default function Process() {
   return (
-    <section id="proceso" ref={root} className="relative overflow-hidden">
-      <BigWord reducedMotion={reducedMotion} direction={1} className="top-8">
-        PASO A PASO
-      </BigWord>
-      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-      <div className="max-w-2xl">
-        <h2 className="reveal-title text-[clamp(1.9rem,4.6vw,3.6rem)] text-silver">Cómo trabajo</h2>
-        <p className="mt-4 text-mist">Cuatro pasos, siempre con tu opinión en cada uno.</p>
-      </div>
+    <section id="proceso" className="wrap py-20 sm:py-28">
+      <h2 className="section-title">Cómo trabajamos y cuándo pagas</h2>
 
-      <ol className="process-list relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
-        {/* Línea base + línea de neón (vertical en celular, horizontal en computadora) */}
-        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[1.4rem] w-px bg-line md:top-[1.4rem] md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto" />
-        <span
-          aria-hidden="true"
-          className="process-line neon-gradient absolute top-0 bottom-0 left-[1.4rem] w-px origin-top md:top-[1.4rem] md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto md:origin-left"
-        />
+      <ol className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
         {PROCESS.map((step, i) => (
-          <li key={step.title} className="relative grid grid-cols-[auto_1fr] gap-5 md:block">
-            <span className="process-dot relative z-10 grid size-[2.8rem] place-items-center rounded-full border border-magenta bg-magenta font-display text-sm font-bold text-ink">
-              {i + 1}
-            </span>
-            <div className="md:mt-6">
-              <h3 className="text-base text-silver sm:text-lg">{step.title}</h3>
-              <p className="mt-2 text-mist">{step.text}</p>
-            </div>
+          <li key={step.title} className="flex flex-col border-t-2 border-silver pt-5">
+            <h3 className="text-xl text-white">
+              {i + 1}. {step.title}
+            </h3>
+            <p className="mt-2 mb-4 text-mist">{step.text}</p>
+            <p className="mt-auto font-semibold text-white">{step.pay}</p>
           </li>
         ))}
       </ol>
-      </div>
+
+      <p className="mt-12 max-w-[62ch] text-lg text-silver">{PROCESS_NOTE}</p>
     </section>
   )
 }

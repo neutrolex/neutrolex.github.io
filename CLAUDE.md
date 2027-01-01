@@ -48,30 +48,42 @@ Tema **oscuro**, estilo neón.
 | Token | Color | Uso |
 |---|---|---|
 | `ink` | `#05060A` | Fondo |
-| `cyan` | `#3AD8FF` | Acento principal |
-| `violet` | `#7B5CFF` | Degradados |
-| `magenta` | `#FF3FA4` | Acento secundario, botones |
-| `silver` | `#D9DEE8` | Títulos |
+| `cyan` | `#3AD8FF` | Páginas web, foco de teclado |
+| `violet` | `#7B5CFF` | Sistemas web (en texto: `#9D86FF`) |
+| `magenta` | `#FF3FA4` | Apps móviles (en texto: `#FF5CB3`) |
+| `silver` | `#E4E8F0` | Texto y botones claros |
 
-Motivo gráfico: la **red de nodos conectados** del logo (se usa en el 3D del inicio).
+Cada servicio usa siempre su color (`color` en `content.js`): cian = páginas, violeta = sistemas, magenta = apps.
+Verde = escribir por WhatsApp. Botón claro = ver o navegar.
+
+**Que no parezca hecha con IA** (el dueño lo pidió varias veces). El 3D del inicio es lo único llamativo; el resto es sobrio.
+No usar: degradados en botones o textos, brillos, grano, luz que sigue al cursor, palabras gigantes de fondo, cintas que
+se deslizan, tarjetas redondeadas iguales ni títulos que aparecen al bajar. Los ejemplos son negocios ficticios con su propio
+estilo (pastelería, bodega, barbería), no maquetas con los colores de la marca.
 
 ## Estructura de la página
-1. **Inicio (hero)**: "NEUTRO - LEX" + garantías cortas sobre un vuelo 3D (`NeonFlight.jsx`): al bajar, la cámara
-   atraviesa niebla de neón hacia el emblema (N de cristal, `CrystalEmblem.jsx`; medidas en `src/lib/emblem.js`), el nombre se abre a los costados y se llega a un
-   espacio oscuro con la red de nodos. Sin WebGL se usa la red en Canvas 2D (`NetworkCanvas.jsx`, probar con `?sin3d`).
-2. **Cinta de rubros** (marquee), 3. **¿Te pasa esto?** (problema → solución),
-4. **Así podría verse tu negocio**: maquetas animadas de página, sistema y app (negocio ficticio).
-5. **Servicios**: 3 filas (Páginas web, Sistemas web, Apps móviles). Al hacer clic
-   se abre un **modal** (sin cambiar la URL) con descripción y **3 planes**; debajo,
-   guía "¿Cuál necesito?" y condiciones de pago.
-6. **Proceso de trabajo**, 7. **Sobre mí**, 8. **Preguntas frecuentes**,
-9. **Contacto** (formulario que abre WhatsApp + botones).
+1. **Inicio**: nombre, qué hago y "desde S/…" sobre un vuelo 3D corto (`NeonFlight.jsx`, emblema en `CrystalEmblem.jsx`, medidas en
+   `src/lib/emblem.js`). Al bajar se llega a "¿Qué necesita tu negocio?". Sin WebGL se usa la red en Canvas 2D
+   (`NetworkCanvas.jsx`, probar con `?sin3d`).
+2. **Servicios y precios** (`Services.jsx`): por servicio, qué es, a quién le sirve, los 3 precios a la vista y un ejemplo que pasa de
+   boceto a terminado al bajar (`SketchReveal.jsx`). Los planes se abren en una **ventana** (`ServiceModal.jsx`) sin cambiar la URL;
+   el botón "atrás" del celular la cierra.
+3. **Por qué no todo cuesta igual** (`WhyPrice.jsx`): qué hay que construir en cada servicio y cuánto tiempo lleva cada plan.
+4. **Cómo trabajamos y cuándo pagas**, 5. **Por qué cobro menos que una agencia** (sobre mí), 6. **Preguntas frecuentes**,
+7. **Contacto** (formulario que abre WhatsApp).
+
+Los ejemplos dibujados están en `Previews.jsx` + `previews.css`; `level` 1, 2 o 3 es el plan y muestra lo que se agrega.
 
 Tipografía: **Unbounded** (títulos, 600–700) + **Instrument Sans** (texto), desde Google Fonts.
 
 ## Contenido y precios
 - Todos los textos, planes y precios viven en **`src/data/content.js`**.
   Para cambiar precios o textos, editar solo ese archivo.
+  Los precios "desde" también están escritos en `index.html` (descripción y datos para Google): actualizarlos a la vez.
+- Cada plan lleva `why` (por qué cuesta eso) y `days` (días de trabajo, dibuja las barras). Del 2.º plan en adelante,
+  `features` lista solo lo que se agrega al anterior.
+- No afirmar nada que no sea cierto: todavía no hay clientes, así que no poner testimonios, cifras ni "el más pedido".
+- El dueño es egresado reciente y se apoya en IA. La página dice lo primero; lo segundo no se publica salvo que él lo pida.
 - Moneda: **soles (S/) por defecto**, con botón para ver en **US$**. El tipo de cambio es
   fijo y está en `content.js` (`EXCHANGE_RATE`).
 - Cada plan muestra **"+ mensualidad"**. **No** explicar en la página que la mensualidad

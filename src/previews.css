@@ -1,0 +1,533 @@
+/*
+  Ejemplos dibujados de cada servicio (Previews.jsx). Cada uno es un negocio ficticio con su propio estilo,
+  a propósito distinto al de Neutro-Lex. Todo se mide en em: el ancho del ejemplo siempre es 30em,
+  así se ve igual en grande (sección de servicios) y en chico (ventana de planes).
+*/
+.pv {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+.pv-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-size: calc(100cqw / 30);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.pv-in b {
+  font-weight: 700;
+}
+
+/* Del boceto al resultado: la misma maqueta, dibujada solo con líneas */
+.pv-sketch * {
+  background: transparent !important;
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.pv-sketch [data-part] {
+  outline: 1px dashed rgb(163 170 191 / 0.5);
+  outline-offset: -1px;
+}
+.pv-sketch svg {
+  opacity: 0;
+}
+
+/* ───────── Página web: pastelería ───────── */
+.pg {
+  overflow: hidden;
+  border-radius: 0.7em;
+  background: #fffdf7;
+  color: #41210f;
+}
+.pg-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  background: #e6e2da;
+  padding: 0.55em 0.9em;
+}
+.pg-bar i {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #b9b3a8;
+}
+.pg-bar span {
+  margin-left: 0.7em;
+  flex: 1;
+  border-radius: 0.4em;
+  background: #fffdf7;
+  padding: 0.15em 0.8em;
+  font-size: 0.8em;
+  color: #6c5a4e;
+}
+.pg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.75em 1.4em;
+}
+.pg-head b {
+  font-size: 1.15em;
+  letter-spacing: -0.02em;
+}
+.pg-menu {
+  display: flex;
+  gap: 1.1em;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.pg-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  background: #ffcf3f;
+  padding: 1.2em 1.4em;
+}
+.pg-title {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.9em;
+  border-radius: 0.5em;
+  background: #c4152f;
+  padding: 0.5em 0.85em;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #fff;
+}
+.pg-btn svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.pg-cake {
+  width: 100%;
+  max-width: 10em;
+  justify-self: center;
+}
+.pg-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em;
+  padding: 1em 1.4em;
+}
+.pg-item {
+  border-radius: 0.5em;
+  background: #fbe9ec;
+  padding: 0.6em;
+  text-align: center;
+  font-size: 0.85em;
+}
+.pg-item svg {
+  width: 4.2em;
+  margin-inline: auto;
+}
+.pg-item b {
+  display: block;
+  color: #c4152f;
+}
+.pg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+  padding: 0 1.4em 1.2em;
+}
+.pg-map {
+  position: relative;
+  min-height: 7em;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background:
+    linear-gradient(68deg, transparent 46%, #fff 46% 52%, transparent 52%),
+    linear-gradient(-22deg, transparent 40%, #fff 40% 45%, transparent 45%), #d3e6cf;
+}
+.pg-map svg {
+  position: absolute;
+  top: 1.7em;
+  left: 52%;
+  width: 1.9em;
+  height: 1.9em;
+  fill: #c4152f;
+  color: #fff;
+}
+.pg-map span {
+  position: absolute;
+  bottom: 0.4em;
+  left: 0.5em;
+  border-radius: 0.3em;
+  background: #fff;
+  padding: 0.1em 0.5em;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.pg-form {
+  display: grid;
+  gap: 0.4em;
+  align-content: start;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.pg-form i {
+  height: 1.7em;
+  border: 1px solid #d8c9bd;
+  border-radius: 0.35em;
+  background: #fff;
+  padding: 0.15em 0.6em;
+  font-style: normal;
+  font-weight: 500;
+  color: #9c8a7e;
+}
+.pg-form em {
+  border-radius: 0.35em;
+  background: #41210f;
+  padding: 0.3em;
+  text-align: center;
+  font-style: normal;
+  color: #fff;
+}
+/* Plan Premium: otra portada, hecha desde cero */
+.pg[data-level='3'] .pg-head {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  color: #ffe9b8;
+}
+.pg[data-level='3'] .pg-hero {
+  min-height: 17em;
+  background: #a30f2b;
+  color: #ffe9b8;
+  padding-top: 3em;
+}
+.pg[data-level='3'] .pg-title {
+  font-size: 2.7em;
+}
+.pg[data-level='3'] .pg-btn {
+  background: #ffcf3f;
+  color: #41210f;
+}
+.pg[data-level='3'] .pg-cake {
+  max-width: 14em;
+  animation: pg-sway 5s ease-in-out infinite;
+}
+@keyframes pg-sway {
+  0%,
+  100% {
+    transform: perspective(30em) rotateY(-16deg);
+  }
+  50% {
+    transform: perspective(30em) rotateY(16deg);
+  }
+}
+.pg-visits {
+  position: absolute;
+  right: 0.8em;
+  bottom: 0.8em;
+  border-radius: 0.6em;
+  background: #fff;
+  box-shadow: 0 0.4em 1.4em rgb(65 33 15 / 0.35);
+  padding: 0.6em 0.9em;
+  font-size: 0.9em;
+  color: #41210f;
+}
+.pg-visits b {
+  display: block;
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+
+/* ───────── Sistema: bodega ───────── */
+.sy {
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.7em;
+  background: #f3f5f4;
+  color: #17251e;
+}
+.sy-side {
+  width: 7.6em;
+  flex-shrink: 0;
+  background: #0f5a3c;
+  padding: 1em 0.7em;
+  font-size: 0.88em;
+  color: #cfe5da;
+}
+.sy-side b {
+  display: block;
+  padding: 0 0.5em 0.9em;
+  line-height: 1.15;
+  color: #fff;
+}
+.sy-side span {
+  display: block;
+  border-radius: 0.35em;
+  padding: 0.32em 0.5em;
+}
+.sy-side span.on {
+  background: #fff;
+  font-weight: 700;
+  color: #0f5a3c;
+}
+.sy-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1em 1.2em 1.3em;
+}
+.sy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+.sy-top b {
+  font-size: 1.35em;
+  letter-spacing: -0.02em;
+}
+.sy-top span {
+  border-radius: 0.4em;
+  background: #0f5a3c;
+  padding: 0.35em 0.75em;
+  font-size: 0.82em;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+}
+.sy-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em;
+  margin-top: 0.8em;
+}
+.sy-stats div {
+  border: 1px solid #d5dcd8;
+  border-radius: 0.45em;
+  background: #fff;
+  padding: 0.5em 0.65em;
+  font-size: 0.82em;
+  color: #5b6b63;
+}
+.sy-stats b {
+  display: block;
+  font-size: 1.35em;
+  white-space: nowrap;
+  color: #17251e;
+}
+.sy-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+  height: 6em;
+  margin-top: 0.7em;
+  border: 1px solid #d5dcd8;
+  border-radius: 0.45em;
+  background: #fff;
+  padding: 0.6em 0.7em 0;
+}
+.sy-chart i {
+  flex: 1;
+  border-radius: 0.2em 0.2em 0 0;
+  background: #7fb89c;
+}
+.sy-chart i:nth-child(6) {
+  background: #0f5a3c;
+}
+.sy-table {
+  margin-top: 0.8em;
+  overflow: hidden;
+  border: 1px solid #d5dcd8;
+  border-radius: 0.45em;
+  background: #fff;
+  font-size: 0.9em;
+}
+.sy-table div {
+  display: grid;
+  grid-template-columns: 1fr 5.2em 4.6em;
+  border-top: 1px solid #e6ebe8;
+  padding: 0.42em 0.75em;
+}
+.sy-table div:first-child {
+  border-top: 0;
+  background: #e8eeeb;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.sy-table span:not(:first-child) {
+  text-align: right;
+}
+.sy-low {
+  font-weight: 700;
+  color: #b3261e;
+}
+.sy-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8em;
+  font-size: 0.82em;
+  color: #5b6b63;
+}
+.sy-foot b {
+  color: #0f5a3c;
+}
+
+/* ───────── App: barbería ───────── */
+.ap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1.6em;
+  height: 100%;
+}
+.ap-phone {
+  position: relative;
+  width: 12.6em;
+  flex-shrink: 0;
+  align-self: flex-start;
+  overflow: hidden;
+  border: 0.45em solid #262b38;
+  border-radius: 1.9em;
+  background: #f6f4ef;
+  color: #141a2b;
+  min-height: 24em;
+}
+.ap-phone::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 50%;
+  z-index: 2;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: -0.32em;
+  border-radius: 1em;
+  background: #262b38;
+}
+.ap-phone.is-iphone {
+  border-color: #6d7280;
+}
+.ap-phone.is-iphone::before {
+  width: 3.4em;
+  margin-left: -1.7em;
+}
+.ap-head {
+  background: #141a2b;
+  padding: 1.9em 0.95em 0.9em;
+  color: #fff;
+}
+.ap-head b {
+  display: block;
+  font-size: 1.15em;
+  line-height: 1.15;
+}
+.ap-head span {
+  font-size: 0.8em;
+  color: #b9c0d4;
+}
+.ap-body {
+  display: grid;
+  gap: 0.55em;
+  padding: 0.8em 0.8em 1em;
+  font-size: 0.86em;
+}
+.ap-cut {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  border-radius: 0.6em;
+  background: #fff;
+  padding: 0.5em 0.6em;
+}
+.ap-cut svg {
+  width: 1.5em;
+  height: 1.5em;
+  flex-shrink: 0;
+  color: #d92b2b;
+}
+.ap-cut span {
+  flex: 1;
+  line-height: 1.15;
+}
+.ap-btn {
+  border-radius: 0.6em;
+  background: #d92b2b;
+  padding: 0.65em;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+}
+.ap-hours {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4em;
+}
+.ap-hours span {
+  border: 1px solid #d8d4ca;
+  border-radius: 0.45em;
+  background: #fff;
+  padding: 0.35em 0;
+  text-align: center;
+}
+.ap-hours span.on {
+  border-color: #141a2b;
+  background: #141a2b;
+  color: #fff;
+}
+.ap-hours span.off {
+  color: #b4afa3;
+  text-decoration: line-through;
+}
+.ap-note {
+  border-radius: 0.6em;
+  background: #ffe2a8;
+  padding: 0.55em 0.65em;
+  line-height: 1.2;
+}
+.ap-panel {
+  align-self: center;
+  flex: 1;
+  max-width: 14em;
+  overflow: hidden;
+  border-radius: 0.6em;
+  background: #fff;
+  color: #141a2b;
+  font-size: 0.95em;
+}
+.ap-panel p {
+  background: #e6e8ee;
+  padding: 0.6em 0.8em;
+  font-weight: 700;
+}
+.ap-panel div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  border-top: 1px solid #e6e8ee;
+  padding: 0.5em 0.8em;
+}
+.ap-panel div span:last-child {
+  white-space: nowrap;
+  color: #6a7186;
+}
+.ap-map {
+  position: relative;
+  height: 12em;
+  background:
+    linear-gradient(64deg, transparent 44%, #fff 44% 50%, transparent 50%),
+    linear-gradient(-28deg, transparent 56%, #fff 56% 61%, transparent 61%), #cfdfe6;
+}
+.ap-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
